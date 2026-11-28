@@ -22,7 +22,7 @@ st.markdown("---")
 def load_data():
     # 注意：如果你的 csv 有中文乱码，请加上 encoding='utf-8-sig'
     try:
-        df = pd.read_csv('koayandata.csv', encoding='utf-8-sig')
+        df = pd.read_csv('kaoyandata.csv', encoding='utf-8-sig')
         return df
     except FileNotFoundError:
         return None
@@ -31,7 +31,7 @@ def load_data():
 df = load_data()
 
 if df is None:
-    st.error("❌ 找不到 kanyandata.csv文件，请检查它和代码是否在同一个文件夹！")
+    st.error("❌ 找不到 kaoyandata.csv文件，请检查它和代码是否在同一个文件夹！")
 else:
     # 第一列：学校选择
     school_list = df['学校'].unique().tolist()
